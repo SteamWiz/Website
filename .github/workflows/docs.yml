@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   build:
-    uses: steamwiz/actions/.github/workflows/mdbook-build.yml@v1
+    uses: steamwiz/actions/.github/workflows/mdbook-build.yml@v1.1.0
     with:
       # Pinned: theme/index.hbs is a customized mdBook 0.4 template, and
       # mdBook 0.5 can't render it (or parse book.toml's `multilingual`).
@@ -21,7 +21,7 @@ jobs:
 
   deploy:
     needs: build
-    uses: steamwiz/actions/.github/workflows/cloudflare-deploy.yml@v1
+    uses: steamwiz/actions/.github/workflows/cloudflare-deploy.yml@v1.1.0
     with:
       cloudflare-project-name: steamwiz-www
       directory: .
